@@ -1,0 +1,64 @@
+---
+description: 
+globs: 
+alwaysApply: false
+---
+# API Backend for Organizational Knowledge Chatbot
+
+## Project Description
+
+Develop a backend API to power a knowledge chatbot that answers customer questions based on organizational FAQs and related documents.
+
+The API will:
+
+- Accept user queries via REST endpoints
+- Embed queries using an open-source embedding model
+- Search a vector database (Qdrant) for relevant document chunks
+- Send retrieved context along with the query to a local LLM (e.g., Ollama LLaMA) for answer generation
+- Return the generated answer as a JSON response
+- Provide endpoints to ingest new documents: upload, embed, and upsert vectors to Qdrant
+- Be designed for easy integration with a frontend (Next.js or others)
+
+---
+
+## Tools and Technologies
+
+- **Backend Framework:** FastAPI (Python)
+- **Embedding Model:** sentence-transformers or similar (local inference)
+- **Vector Database:** Qdrant (via Python client)
+- **LLM Service:** Ollama local API or subprocess call
+- **Document Loaders:** LangChain loaders or custom parsers for text/PDF/Markdown
+- **Async Handling:** Async HTTP requests and concurrency for performance
+- **Data Storage:** Local filesystem for documents, Qdrant for vectors
+
+---
+
+## API Architecture Overview
+
+```
+
+\[User query via HTTP POST]
+↓
+\[FastAPI Endpoint]
+↓
+Embed query text → Qdrant vector search → retrieve top-k docs
+↓
+Compose prompt with context + query
+↓
+Call Ollama LLM API locally
+↓
+Return generated answer as JSON
+
+```
+
+---
+
+### Key API Endpoints
+
+| Endpoint          | Description                                 |
+|-------------------|---------------------------------------------|
+| `/ask`            | Accept user question, return generated answer |
+| `/upload-document`| Upload new document, embed, and update vector DB |
+| `/health`         | Service health check                        |
+
+---

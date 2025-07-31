@@ -1,0 +1,61 @@
+---
+description: 
+globs: 
+alwaysApply: false
+---
+# Project Description
+
+Build an organizational knowledge chatbot that allows customers to ask questions about public FAQs and related information. The chatbot will leverage a Retrieval-Augmented Generation (RAG) approach by retrieving relevant document chunks from a vector database and using a local LLM to generate natural language answers.
+
+Key requirements:
+- Ingest and index existing FAQ documents and knowledge files.
+- Embed documents into vectors using an open-source embedding model.
+- Store and search vectors efficiently with a vector database.
+- Accept user questions, embed them, retrieve relevant context, and generate answers with an LLM.
+- Provide a clean API to serve frontend clients (e.g., Next.js chatbot interface).
+- Support adding new documents and updating the vector database.
+- Run fully on internal infrastructure using open-source models like Ollama's LLaMA.
+
+---
+
+# Tools and Technologies
+
+- **Embedding Model:** sentence-transformers (e.g., `all-MiniLM-L6-v2`) or BGE
+- **Vector Database:** Qdrant (for vector storage and similarity search)
+- **Large Language Model (LLM):** Ollama with LLaMA 3 or similar open-source model running locally
+- **Backend API:** FastAPI (Python) to orchestrate embedding, vector search, and LLM calls
+- **Frontend:** Next.js (React) for chatbot UI
+- **Document Loaders:** Python libraries for reading text, markdown, PDF, etc.
+- **Data Storage:** Local filesystem for documents and Qdrant for vector storage
+- **Automation:** Scripts or APIs for document ingestion and vector updates
+
+---
+
+# Architecture Overview
+
+```
+
+User (Customer)
+↓
+\[Next.js Chatbot Frontend]
+↓ (HTTP REST API)
+\[FastAPI Backend]
+├─ Embedding Model (sentence-transformers) — embeds user queries and docs
+├─ Qdrant Vector Database — stores and retrieves document embeddings
+└─ Ollama LLM — generates answers from retrieved context and user query
+↓
+Response to user with generated answer
+
+Data Ingestion Pipeline:
+
+* Documents → load & split → embed → upsert vectors → Qdrant
+
+```
+
+# Reference
+
+1. What is RAG?
+Reference: https://www.databricks.com/glossary/retrieval-augmented-generation-rag
+
+2. Vector Database: Qdrant
+Reference: https://qdrant.tech/documentation/overview/
