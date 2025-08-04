@@ -1,15 +1,44 @@
-from typing import Union
-
 from fastapi import FastAPI
+from fastapi.middleware.cors import CORSMiddleware
+from app.routers import chatbot
+from app.config import settings
 
-app = FastAPI()
+# Create FastAPI app
+app = FastAPI(
+    title=settings.API_TITLE,
+    version=settings.API_VERSION,
+    description=settings.API_DESCRIPTION,
+    docs_url="/docs",
+    redoc_url="/redoc"
+)
 
+# Add CORS middleware
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],  # Configure this properly for production
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
 
+# Include routers
+app.include_router(chatbot.router)
+
+# Root endpoint
 @app.get("/")
-def read_root():
-    return {"Hello": "wow"}
+async def root():
+    return {
+        "message": "Knowledge Chatbot API",
+        "version": settings.API_VERSION,
+        "docs": "/docs",
+        "health": "/api/v1/health"
+    }
 
+# Health endpoint (legacy)
+@app.get("/health")
+async def health():
+    return {"status": "ok", "service": "Knowledge Chatbot API"}
 
-@app.get("/items/{item_id}")
-def read_item(item_id: int, q: Union[str, None] = None):
-    return {"item_id": item_id, "q": q}
+if __name__ == "__main__":
+    import uvicorn
+    uvicorn.run(app, host="0.0.0.0", port=8000)
